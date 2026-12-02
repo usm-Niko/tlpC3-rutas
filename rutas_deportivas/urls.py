@@ -1,8 +1,9 @@
-"""Rutas disponibles en la etapa 1: solo Django Admin."""
+"""Rutas principales: Admin y páginas de la aplicación turismo."""
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("", include("turismo.urls")),
 ]

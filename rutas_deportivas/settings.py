@@ -1,4 +1,4 @@
-"""Configuración principal de Django para la etapa 1."""
+"""Configuración principal de Django para Rutas Deportivas Chile."""
 import os
 from pathlib import Path
 
@@ -65,3 +65,8 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Django usa LOGIN_URL cuando una página requiere iniciar sesión.
+LOGIN_URL = "turismo:login"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/"

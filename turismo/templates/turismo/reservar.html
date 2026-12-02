@@ -1,0 +1,28 @@
+{% extends 'turismo/base.html' %}
+
+{% block title %}Reservar | Rutas Deportivas Chile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="card tarjeta-deportiva shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3">Reservar experiencia</h1>
+                <p><strong>{{ experiencia.nombre }}</strong><br>{{ experiencia.fecha|date:"d/m/Y" }} · {{ experiencia.cupos_disponibles }} cupos disponibles</p>
+                <p class="text-muted">Precio por persona: ${{ experiencia.precio_por_persona }}</p>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ formulario.non_field_errors }}
+                    <div class="mb-3">
+                        {{ formulario.cantidad_participantes.label_tag }}
+                        {{ formulario.cantidad_participantes }}
+                        <div class="text-danger">{{ formulario.cantidad_participantes.errors }}</div>
+                    </div>
+                    <button class="btn btn-rojo" type="submit">Confirmar reserva</button>
+                    <a class="btn btn-outline-secondary" href="{% url 'turismo:detalle_experiencia' experiencia.id %}">Volver</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

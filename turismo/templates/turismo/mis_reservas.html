@@ -1,0 +1,29 @@
+{% extends 'turismo/base.html' %}
+
+{% block title %}Mis reservas | Rutas Deportivas Chile{% endblock %}
+
+{% block content %}
+<h1>Mis reservas</h1>
+<div class="row g-4 mt-1">
+    {% for reserva in reservas %}
+        <div class="col-md-6">
+            <article class="card tarjeta-deportiva h-100">
+                <div class="card-body">
+                    <span class="badge {% if reserva.estado == 'ACTIVA' %}etiqueta-roja{% else %}text-bg-secondary{% endif %}">{{ reserva.get_estado_display }}</span>
+                    <h2 class="h4 mt-3">{{ reserva.experiencia.nombre }}</h2>
+                    <p>{{ reserva.experiencia.fecha|date:"d/m/Y" }} · {{ reserva.cantidad_participantes }} participante(s)</p>
+                    <p>Total: <strong>${{ reserva.costo_total }}</strong></p>
+                    {% if reserva.estado == 'ACTIVA' %}
+                        <form method="post" action="{% url 'turismo:cancelar_reserva' reserva.id %}">
+                            {% csrf_token %}
+                            <button class="btn btn-outline-danger" type="submit">Cancelar reserva</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </article>
+        </div>
+    {% empty %}
+        <p class="text-muted">Todavía no tienes reservas.</p>
+    {% endfor %}
+</div>
+{% endblock %}

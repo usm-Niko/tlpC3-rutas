@@ -1,0 +1,144 @@
+/* PALETA: cambia estos colores para modificar todo el sitio. */
+:root {
+    --fondo: #17212b;
+    --superficie: #253445;
+    --superficie-clara: #34465a;
+    --borde: #53687d;
+    --texto: #f2f5f7;
+    --texto-suave: #c7d1da;
+    --rojo: #b5293f;
+    --rojo-oscuro: #7e182b;
+    --rojo-claro: #f2a5b2;
+}
+
+body {
+    background-color: var(--fondo);
+    color: var(--texto);
+}
+
+a {
+    color: var(--rojo-claro);
+}
+
+a:hover {
+    color: white;
+}
+
+/* MENÚ: este bloque controla el color de la barra superior. */
+.navbar-deportiva {
+    background: linear-gradient(90deg, var(--rojo-oscuro), var(--rojo));
+}
+
+/* PORTADA: afecta el bloque grande del inicio. */
+.portada-deportiva {
+    background: linear-gradient(135deg, var(--superficie), var(--superficie-clara));
+    border-left: 6px solid var(--rojo);
+}
+
+.tarjeta-deportiva {
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    color: var(--texto);
+}
+
+.panel-filtro {
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+}
+
+.form-control,
+.form-select {
+    background-color: var(--fondo);
+    border-color: var(--borde);
+    color: var(--texto);
+}
+
+.form-control::placeholder {
+    color: var(--texto-suave);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--fondo);
+    border-color: var(--rojo-claro);
+    color: var(--texto);
+    box-shadow: 0 0 0 .25rem rgba(181, 41, 63, .25);
+}
+
+.form-select option {
+    background-color: var(--superficie);
+    color: var(--texto);
+}
+
+/* BOTONES: rojo principal y versión con borde. */
+.btn-rojo {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+    color: white;
+}
+
+.btn-rojo:hover,
+.btn-rojo:focus {
+    background-color: var(--rojo-oscuro);
+    border-color: var(--rojo-oscuro);
+    color: white;
+}
+
+.btn-contorno-rojo {
+    border-color: var(--rojo-claro);
+    color: var(--rojo-claro);
+}
+
+.btn-contorno-rojo:hover {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+    color: white;
+}
+
+.etiqueta,
+.etiqueta-roja {
+    background-color: var(--rojo);
+    color: white;
+}
+
+.etiqueta {
+    padding: .35rem .65rem;
+    border-radius: .25rem;
+    font-size: .75rem;
+    font-weight: bold;
+    letter-spacing: .08rem;
+}
+
+/* IMÁGENES: cambia height para ajustar el alto en las tarjetas. */
+.imagen-tarjeta {
+    height: 190px;
+    object-fit: cover;
+}
+
+.imagen-detalle {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+}
+
+.sin-imagen {
+    min-height: 260px;
+    background-color: var(--superficie-clara);
+    color: var(--texto-suave);
+}
+
+.estado-cupo {
+    color: #b8e6c3;
+}
+
+.text-muted {
+    color: var(--texto-suave) !important;
+}
+
+.border-top {
+    border-color: var(--borde) !important;
+}
+
+footer {
+    background-color: var(--superficie);
+}
