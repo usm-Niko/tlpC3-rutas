@@ -21,9 +21,11 @@
         {% for experiencia in experiencias %}
             <div class="col-md-6 col-lg-4">
                 <article class="card h-100 tarjeta-deportiva shadow-sm">
-                    {% if experiencia.imagen %}
-                        <img src="{{ experiencia.imagen }}" class="card-img-top imagen-tarjeta" alt="{{ experiencia.nombre }}">
-                    {% endif %}
+                    {% with imagen=experiencia.url_imagen %}
+                        {% if imagen %}
+                            <img src="{{ imagen }}" class="card-img-top imagen-tarjeta" alt="{{ experiencia.nombre }}">
+                        {% endif %}
+                    {% endwith %}
                     <div class="card-body d-flex flex-column">
                         <div>
                             {% for categoria in experiencia.categorias.all %}

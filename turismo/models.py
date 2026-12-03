@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Sum
+from django.templatetags.static import static
 from django.utils import timezone
 
 
@@ -31,7 +32,8 @@ class Experiencia(models.Model):
     ubicacion = models.CharField(max_length=150, help_text="Estadio, comuna y ciudad")
     latitud = models.DecimalField(max_digits=8, decimal_places=5)
     longitud = models.DecimalField(max_digits=8, decimal_places=5)
-    imagen = models.URLField(blank=True, help_text="URL pública de una imagen (opcional)")
+    imagen = models.URLField(blank=True, help_text="URL pública de la imagen. Los tours demo ya traen una foto.")
+    imagen_local = models.CharField(max_length=100, blank=True, editable=False)
     fecha = models.DateField()
     duracion_minutos = models.PositiveIntegerField(default=90)
     precio_por_persona = models.DecimalField(max_digits=10, decimal_places=2)
@@ -46,6 +48,17 @@ class Experiencia(models.Model):
 
     def __str__(self):
         return f"{self.nombre} - {self.fecha}"
+
+    def clean(self):
+        if not (self.imagen or self.imagen_local):
+            raise ValidationError({"imagen": "Ingresa la URL de una imagen para esta experiencia."})
+
+    @property
+    def url_imagen(self):
+        """La URL configurada en Admin tiene prioridad sobre la foto del proyecto."""
+        if self.imagen:
+            return self.imagen
+        return static(self.imagen_local) if self.imagen_local else ""
 
     @property
     def cupos_reservados(self):

@@ -8,6 +8,12 @@ class ExperienciaPublicaSerializer(serializers.ModelSerializer):
 
     categorias = serializers.StringRelatedField(many=True)
     cupos_disponibles = serializers.IntegerField(read_only=True)
+    imagen = serializers.SerializerMethodField()
+
+    def get_imagen(self, experiencia):
+        url = experiencia.url_imagen
+        request = self.context.get("request")
+        return request.build_absolute_uri(url) if request and url else url
 
     class Meta:
         model = Experiencia

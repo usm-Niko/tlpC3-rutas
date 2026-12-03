@@ -20,7 +20,7 @@ El parámetro `categoria` es opcional y espera un entero. Sustituye `1` por el I
   "ubicacion": "Ñuñoa, Santiago",
   "latitud": "-33.46408",
   "longitud": "-70.61001",
-  "imagen": "",
+  "imagen": "http://127.0.0.1:8000/static/turismo/img/nacional.jpg",
   "fecha": "2026-12-05",
   "duracion_minutos": 90,
   "precio_por_persona": "12000.00",

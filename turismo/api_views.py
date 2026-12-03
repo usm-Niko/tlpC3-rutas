@@ -28,7 +28,7 @@ class ExperienciaListaAPIView(SoloGETAPIView):
                 return Response([])
             experiencias = experiencias.filter(categorias__id=categoria_id).distinct()
 
-        serializer = ExperienciaPublicaSerializer(experiencias, many=True)
+        serializer = ExperienciaPublicaSerializer(experiencias, many=True, context={"request": request})
         return Response(serializer.data)
 
 
@@ -38,5 +38,5 @@ class ExperienciaDetalleAPIView(SoloGETAPIView):
             Experiencia.objects.filter(publicada=True).prefetch_related("categorias"),
             pk=pk,
         )
-        serializer = ExperienciaPublicaSerializer(experiencia)
+        serializer = ExperienciaPublicaSerializer(experiencia, context={"request": request})
         return Response(serializer.data)

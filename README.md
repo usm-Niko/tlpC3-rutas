@@ -28,6 +28,8 @@ Crea el superusuario una sola vez si vas a usar el panel de administración. Par
 - [Administración](http://127.0.0.1:8000/admin/)
 - Cliente de demostración: `cliente_demo` / `cliente123`.
 
+`cargar_datos_demo` agrega tres experiencias con fotos incluidas en el proyecto. Si ya tenías la versión anterior, ejecuta primero `migrate` y vuelve a cargar los datos demo. Las fotos que hayas configurado por URL conservan prioridad. [Créditos de las fotografías](docs/IMAGENES.md).
+
 ## API y pronóstico
 
 - [Lista de experiencias publicadas](http://127.0.0.1:8000/api/experiencias/)
