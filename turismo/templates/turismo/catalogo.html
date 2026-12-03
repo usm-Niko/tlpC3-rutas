@@ -60,6 +60,11 @@
                             <p class="text-muted">Sin cupos disponibles</p>
                         {% endif %}
                     {% endwith %}
+                    {% if experiencia.pronostico %}
+                        <p class="clima mb-3">
+                            Clima: {{ experiencia.pronostico.condicion }} · {{ experiencia.pronostico.minima }}°C a {{ experiencia.pronostico.maxima }}°C
+                        </p>
+                    {% endif %}
                     <a class="btn btn-contorno-rojo mt-auto" href="{% url 'turismo:detalle_experiencia' experiencia.id %}">Ver detalle</a>
                 </div>
             </article>

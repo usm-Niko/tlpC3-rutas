@@ -19,6 +19,7 @@
                 <ul class="navbar-nav ms-auto align-items-lg-center">
                     <li class="nav-item"><a class="nav-link" href="{% url 'turismo:inicio' %}">Inicio</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'turismo:catalogo' %}">Experiencias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'turismo:api_experiencias' %}">API JSON</a></li>
                     {% if user.is_authenticated %}
                         <li class="nav-item"><a class="nav-link" href="{% url 'turismo:mis_reservas' %}">Mis reservas</a></li>
                         {% if user.is_staff %}

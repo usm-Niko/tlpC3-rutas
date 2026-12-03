@@ -127,6 +127,10 @@ a:hover {
     color: var(--texto-suave);
 }
 
+.clima {
+    color: #ffe39a;
+}
+
 .estado-cupo {
     color: #b8e6c3;
 }

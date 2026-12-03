@@ -25,6 +25,14 @@
             <dt class="col-sm-5">Precio</dt><dd class="col-sm-7">${{ experiencia.precio_por_persona }} por persona</dd>
             <dt class="col-sm-5">Cupos disponibles</dt><dd class="col-sm-7">{{ experiencia.cupos_disponibles }}</dd>
         </dl>
+        {% if experiencia.pronostico %}
+            <div class="clima p-3 rounded mb-3">
+                <strong>Pronóstico para la fecha del tour</strong><br>
+                {{ experiencia.pronostico.condicion }} · mínima {{ experiencia.pronostico.minima }}°C · máxima {{ experiencia.pronostico.maxima }}°C
+            </div>
+        {% elif experiencia.fecha >= hoy %}
+            <p class="text-muted">Pronóstico no disponible. Se muestra cuando hay datos para los próximos 14 días.</p>
+        {% endif %}
         {% if experiencia.fecha < hoy %}
             <span class="badge text-bg-secondary">Fecha pasada</span>
         {% elif experiencia.cupos_disponibles > 0 %}

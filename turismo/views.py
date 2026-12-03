@@ -11,14 +11,22 @@ from django.views.decorators.http import require_POST
 
 from .forms import ReservaForm
 from .models import Categoria, Experiencia, Reserva
+from .services import obtener_pronostico
+
+
+def agregar_pronosticos(experiencias):
+    """Adjunta el clima para mostrarlo en las tarjetas sin guardarlo en SQLite."""
+    for experiencia in experiencias:
+        experiencia.pronostico = obtener_pronostico(experiencia)
 
 
 def inicio(request):
     """Muestra tres experiencias próximas que estén publicadas."""
-    experiencias = (
+    experiencias = list(
         Experiencia.objects.filter(publicada=True, fecha__gte=timezone.localdate())
         .prefetch_related("categorias")[:3]
     )
+    agregar_pronosticos(experiencias)
     return render(request, "turismo/inicio.html", {"experiencias": experiencias})
 
 
@@ -49,8 +57,10 @@ def catalogo(request):
         if fecha_filtrada is not None:
             experiencias = experiencias.filter(fecha=fecha_filtrada)
 
+    experiencias = list(experiencias.distinct())
+    agregar_pronosticos(experiencias)
     contexto = {
-        "experiencias": experiencias.distinct(),
+        "experiencias": experiencias,
         "categorias": categorias,
         "texto": texto,
         "categoria_id": categoria_id,
@@ -67,6 +77,7 @@ def detalle_experiencia(request, experiencia_id):
         Experiencia.objects.filter(publicada=True).prefetch_related("categorias"),
         pk=experiencia_id,
     )
+    experiencia.pronostico = obtener_pronostico(experiencia)
     return render(
         request,
         "turismo/detalle_experiencia.html",
